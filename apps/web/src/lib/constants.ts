@@ -74,6 +74,10 @@ export function formatTime(date: Date | string): string {
 
 export const DEMO_MERCHANT_ID = "11111111-1111-1111-1111-111111111111";
 
-export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000")
-  .replace(/\/api\/?$/, "")
-  .replace(/\/+$/, "");
+export function normalizeOriginUrl(rawUrl?: string): string {
+  const trimmed = (rawUrl || "http://localhost:8000").trim().replace(/\/+$/, "");
+  const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  return withProtocol.replace(/\/api\/?$/, "").replace(/\/+$/, "");
+}
+
+export const API_BASE_URL = normalizeOriginUrl(process.env.NEXT_PUBLIC_API_URL);

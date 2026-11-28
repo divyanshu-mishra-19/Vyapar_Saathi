@@ -11,8 +11,9 @@ import type {
   WhatsAppMessage,
 } from "@/types";
 
-const RAW_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
-const BASE_URL = RAW_URL.endsWith("/api") ? RAW_URL : `${RAW_URL}/api`;
+import { API_BASE_URL } from "./constants";
+
+const BASE_URL = `${API_BASE_URL}/api`;
 
 class ApiError extends Error {
   constructor(

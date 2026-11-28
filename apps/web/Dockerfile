@@ -14,9 +14,10 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # Environment variables for build time
+ARG NEXT_PUBLIC_API_URL=http://localhost:8000
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
-ENV NEXT_PUBLIC_API_URL=http://localhost:8000
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 
 RUN npm run build
 
@@ -37,4 +38,4 @@ COPY --from=builder /app/public ./public
 
 EXPOSE 3000
 
-CMD ["npx", "next", "start", "-p", "3000", "-H", "0.0.0.0"]
+CMD ["sh", "-c", "npx next start -p ${PORT:-3000} -H 0.0.0.0"]
