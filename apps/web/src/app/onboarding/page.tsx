@@ -122,7 +122,7 @@ export default function OnboardingPage() {
   const [direction, setDirection] = useState(1);
 
   // Step 1
-  const [selectedLang, setSelectedLang] = useState("hi");
+  const [selectedLang, setSelectedLang] = useState("en");
   // Step 2
   const [selectedBiz, setSelectedBiz] = useState("");
   // Step 3

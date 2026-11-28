@@ -210,7 +210,7 @@ export default function SettingsPage() {
   const [pincode, setPincode] = useState("");
 
   // Preferences
-  const [language, setLanguage] = useState("hi");
+  const [language, setLanguage] = useState("en");
   const [briefingTime, setBriefingTime] = useState("09:00");
   const [aggressiveness, setAggressiveness] = useState<"conservative" | "moderate" | "aggressive">("moderate");
 
