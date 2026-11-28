@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+.DS_Store
+services/ai-engine/.venv
+services/ai-engine/__pycache__
+*.pyc
+*.log
